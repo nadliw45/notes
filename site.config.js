@@ -13,7 +13,7 @@ module.exports = {
 
   // open graph metadata (optional)
   description: 'Example site description',
-  socialImageTitle: 'Transitive Bullshit',
+  socialImageTitle: 'Wildan Fauzy',
   socialImageSubtitle: 'Hello World! 👋',
 
   // social usernames (optional)
