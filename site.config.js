@@ -12,7 +12,7 @@ module.exports = {
   author: 'Wildan Fauzy',
 
   // open graph metadata (optional)
-  description: 'Example site description',
+  description: 'Hanya sebuah catatan online',
   socialImageTitle: 'Wildan Fauzy',
   socialImageSubtitle: 'Hello World! 👋',
 
