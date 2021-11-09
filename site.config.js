@@ -7,7 +7,7 @@ module.exports = {
   rootNotionSpaceId: 'spoqsaf9291f',
 
   // basic site info (required)
-  name: 'Notes Wildan Fauzy',
+  name: 'Wildan Fauzy Notes',
   domain: 'notes.wildanfauzy.com',
   author: 'Wildan Fauzy',
 
@@ -19,8 +19,6 @@ module.exports = {
   // social usernames (optional)
   twitter: 'wilfauzy',
   github: 'wilfauzy',
-  instagram: 'wilfauzy',
-  facebook: 'wilfauzy',
 
   // default notion icon and cover images for site-wide consistency (optional)
   // page-specific values will override these site-wide defaults
