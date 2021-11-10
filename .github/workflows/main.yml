@@ -15,5 +15,5 @@ jobs:
       - uses: sterlingwes/gh-pages-deploy-action@v1.1
         with:
           access-token: ${{ secrets.ACCESS_TOKEN }}
-          source-directory: .
-          build-command: yarn build
+          source-directory: out
+          build-command: npm run build && next export
