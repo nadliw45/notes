@@ -27,3 +27,4 @@ jobs:
           BUILD_DIR: .
           PAGES_BRANCH: gh-pages
           TOKEN: ${{ secrets.TOKEN }}
+          OUTPUT_DIR: out
