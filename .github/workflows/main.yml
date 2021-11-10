@@ -16,4 +16,4 @@ jobs:
         with:
           access-token: ${{ secrets.ACCESS_TOKEN }}
           source-directory: out
-          build-command: npm run build
+          build-command: yarn build
