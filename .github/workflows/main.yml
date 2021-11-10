@@ -1,19 +1,32 @@
-# .github/workflows/main.yml
+# .github/workflows/build.yml
 
-name: Github Pages Publish
-
+name: Build, Export and Publish Next.js App
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - uses: sterlingwes/gh-pages-deploy-action@v1.1
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v2
         with:
-          access-token: ${{ secrets.ACCESS_TOKEN }}
-          source-directory: ./out
-          build-command: yarn build
+          node-version: 14.x
+      - run: |
+          npm i
+          npm run build
+      - name: Next Pages
+        uses: anorcle/next-pages@v1.0
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "wilfauzy"
+          git config --global user.email "me@wildanfauzy.com"
+          git add -A
+          git commit -m "New Build"
+          git push
