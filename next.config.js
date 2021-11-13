@@ -5,7 +5,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 })
 
 module.exports = {
-  distDir: '.next',
+  distDir: 'out',
 }
 
 module.exports = withBundleAnalyzer({
