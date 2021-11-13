@@ -1,32 +1,29 @@
-# .github/workflows/build.yml
-
-name: Build, Export and Publish Next.js App
 on:
   push:
     branches:
-      - main
+      - master 
   pull_request:
-    branches:
-      - main
-  workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.ref != 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
-        with:
-          node-version: 10.x
-      - run: |
-          npm i
-          npm run build
-      - name: Next Pages
-        uses: anorcle/next-pages@v1.0
-      - name: Commit and push changes
-        run: |
-          git config --global user.name "wilfauzy"
-          git config --global user.email "me@wildanfauzy.com"
-          git add -A
-          git commit -m "New Build"
-          git push
+      - name: 'Checkout'
+        uses: actions/checkout@v2
+      - name: 'Build only' 
+        uses: tsg-iitkgp/next-build-export-action@v1.1
+        env:
+          BUILD_DIR: .
+          BUILD_ONLY: false
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: 'Checkout'
+        uses: actions/checkout@v2
+      - name: 'Build and deploy'
+        uses: tsg-iitkgp/next-build-export-action@v1.1
+        env:
+          BUILD_DIR: .
+          PAGES_BRANCH: gh-pages
+          TOKEN: ${{ secrets.TOKEN }}
