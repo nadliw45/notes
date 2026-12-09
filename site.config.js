@@ -8,7 +8,7 @@ module.exports = {
 
   // basic site info (required)
   name: 'Wildan Fauzy Notes',
-  domain: 'notes.wildanfauzy.com',
+  domain: 'notes.fauzy.eu.org',
   author: 'Wildan Fauzy',
 
   // open graph metadata (optional)
